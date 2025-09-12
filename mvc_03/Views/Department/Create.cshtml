@@ -1,0 +1,11 @@
+﻿@model mvc_03.DataAccess.Models.Department
+<h2>Create Department</h2>
+<form asp-action="Create" method="post">
+    <label>Name</label>
+    <input asp-for="Name" />
+    <label>Code</label>
+    <input asp-for="Code" />
+    <label>Description</label>
+    <textarea asp-for="Description"></textarea>
+    <button type="submit">Save</button>
+</form>

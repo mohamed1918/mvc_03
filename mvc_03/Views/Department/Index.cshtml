@@ -1,0 +1,16 @@
+﻿@model IEnumerable<mvc_03.DataAccess.Models.Department>
+<h1>Departments</h1>
+<p><a asp-action="Create">Add New</a></p>
+<table class="table">
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td>@d.Name</td>
+            <td>@d.Code</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@d.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@d.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
