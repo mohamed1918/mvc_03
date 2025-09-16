@@ -1,0 +1,8 @@
+﻿@model mvc_03.DataAccess.Models.Department
+
+<h1 class="my-5">Delete Department</h1>
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+    <p>Are you sure you want to delete @Model.Name ?</p>
+    <input type="submit" value="Delete" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-outline-dark">Back To list</a>
+</form>

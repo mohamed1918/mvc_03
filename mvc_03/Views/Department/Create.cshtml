@@ -1,11 +1,29 @@
 ﻿@model mvc_03.DataAccess.Models.Department
-<h2>Create Department</h2>
-<form asp-action="Create" method="post">
-    <label>Name</label>
-    <input asp-for="Name" />
-    <label>Code</label>
-    <input asp-for="Code" />
-    <label>Description</label>
-    <textarea asp-for="Description"></textarea>
-    <button type="submit">Save</button>
-</form>
+
+<div class="row justify-content-center mt-3">
+    <h1 class="col-8 my-4">Create Department</h1>
+    <form method="post" asp-controller="Department" asp-action="Create" class="col-8">
+        <div class="form-group mb-3">
+            <label asp-for="Code" class="form-label"></label>
+            <input asp-for="Code" class="form-control" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+        <div class="form-group mb-3">
+            <label asp-for="DateOfCreation" class="form-label"></label>
+            <input type="date" asp-for="DateOfCreation" class="form-control" />
+        </div>
+        <div class="mt-4">
+            <input class="btn btn-primary" type="submit" value="Create" />
+            <a asp-action="Index" class="btn btn-outline-dark">Back to list</a>
+        </div>
+    </form>
+</div>
