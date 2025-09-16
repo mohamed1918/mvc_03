@@ -1,0 +1,25 @@
+﻿@model mvc_03.DataAccess.Models.Department
+
+<h1 class="my-5 w-75">Department Details</h1>
+<ul class="nav nav-tabs" id="departmentTabs">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#general">General</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#admin">Administration</a></li>
+</ul>
+<div class="tab-content">
+    <div class="tab-pane fade show active p-4 border" id="general">
+        <!-- General Info -->
+        <input asp-for="Code" class="form-control" readonly />
+        <input asp-for="Name" class="form-control" readonly />
+        <input asp-for="Description" class="form-control" readonly />
+        <input asp-for="DateOfCreation" class="form-control" readonly />
+    </div>
+    <div class="tab-pane fade p-4 border" id="admin">
+        <input asp-for="CreatedBy" class="form-control" readonly />
+        <input asp-for="LastModifiedBy" class="form-control" readonly />
+        <input asp-for="LastModifiedOn" class="form-control" readonly />
+    </div>
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-dark">Back To list</a>
+    </div>
+</div>

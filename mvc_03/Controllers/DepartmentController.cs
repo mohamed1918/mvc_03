@@ -1,45 +1,25 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using mvc_03.BusinessLogic.Services;
+using mvc_03.DataAccess.Data;
 using mvc_03.DataAccess.Models;
 
-namespace mvc_03.WebApp.Controllers
+public class DepartmentController : Controller
 {
-    public class DepartmentController : Controller
-    {
-        private readonly IDepartmentService _service;
-        public DepartmentController(IDepartmentService service) => _service = service;
+    private readonly ApplicationDbContext _context;
+    public DepartmentController(ApplicationDbContext context) { _context = context; }
 
-        public IActionResult Index() => View(_service.GetAll());
+    public IActionResult Index() => View(_context.Departments.ToList());
 
-        public IActionResult Create() => View();
+    public IActionResult Create() => View();
+    [HttpPost]
+    public IActionResult Create(Department d) { _context.Add(d); _context.SaveChanges(); return RedirectToAction("Index"); }
 
-        [HttpPost]
-        public IActionResult Create(Department dept)
-        {
-            if (!ModelState.IsValid) return View(dept);
-            _service.Create(dept);
-            return RedirectToAction(nameof(Index));
-        }
+    public IActionResult Edit(int id) => View(_context.Departments.Find(id));
+    [HttpPost]
+    public IActionResult Edit(Department d) { _context.Update(d); _context.SaveChanges(); return RedirectToAction("Index"); }
 
-        public IActionResult Edit(int id)
-        {
-            var d = _service.GetById(id);
-            if (d == null) return NotFound();
-            return View(d);
-        }
+    public IActionResult Details(int id) => View(_context.Departments.Find(id));
 
-        [HttpPost]
-        public IActionResult Edit(Department dept)
-        {
-            if (!ModelState.IsValid) return View(dept);
-            _service.Edit(dept);
-            return RedirectToAction(nameof(Index));
-        }
-
-        public IActionResult Delete(int id)
-        {
-            _service.Remove(id);
-            return RedirectToAction(nameof(Index));
-        }
-    }
+    public IActionResult Delete(int id) => View(_context.Departments.Find(id));
+    [HttpPost, ActionName("Delete")]
+    public IActionResult DeleteConfirmed(int id) { var dep = _context.Departments.Find(id); _context.Remove(dep); _context.SaveChanges(); return RedirectToAction("Index"); }
 }
